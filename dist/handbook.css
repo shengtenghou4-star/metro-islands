@@ -1,0 +1,92 @@
+/* Opening city reference gallery */
+dialog.desk:has(.citybook){width:min(1120px,calc(100% - 28px))}
+.citybook{--ink:#143648;--rail:#007560;color:var(--ink);font-variant-numeric:tabular-nums}
+.citybook button{font-family:inherit;cursor:pointer}
+.citybook button:disabled{cursor:default;opacity:.5}
+.book-mast,.book-pager,.book-counts,.book-stats,.book-caption,.book-art>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.book-mast{background:#133849;color:white;border-radius:13px;padding:16px 20px}
+.book-mast b{font-size:19px}
+.book-mast p{margin:5px 0 0;color:#c9e2e8;font-size:13px}
+.book-switch{background:#0d2635;border-radius:9px;padding:4px;display:flex;gap:3px}
+.book-switch button,.book-pager button,#bookPins button{border:0;color:#d9e9ed;background:transparent;border-radius:6px;font-weight:600;padding:8px 12px;white-space:nowrap;font-size:13px}
+.book-switch button[aria-pressed=true]{color:#0d3944;background:#f4fbfa}
+.book-filters{display:grid;grid-template-columns:1.6fr 1fr 1fr minmax(110px,.8fr);gap:12px;align-items:end;margin-top:14px}
+.book-filters>label{font-size:13px;color:#456072;margin:0}
+.book-filters input[type=search],.book-filters select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);border:1px solid #dce5e9;background:white;padding:9px 11px;border-radius:10px;display:block;width:100%;min-width:0;margin-top:6px;height:42px}
+.book-profit{display:flex;align-items:center;gap:6px;justify-content:center;border:1px solid #dce5e9;border-radius:10px;height:42px}
+.book-profit input{accent-color:#058374;width:16px;height:16px;margin:0}
+.book-pager{justify-content:flex-end;margin:12px 0}
+.book-pager span{margin-right:auto;color:#4e6372;font-size:13px}
+.book-pager button,#bookPins button{color:#124254;background:#edf4f5;font-size:12px}
+.book-grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:13px}
+.book-grid.comparison{margin-top:14px}
+.book-card{border:1px solid #d5e1e6;border-radius:13px;overflow:hidden;min-width:0;background:#fff}
+.book-card.chosen{border-color:#128470;box-shadow:inset 0 0 0 1px #128470}
+.book-art{display:block;width:100%;height:auto;padding:0;outline-offset:-4px;color:inherit;border:0;background:transparent;text-align:left;font-size:14px}
+.book-art:focus-visible{outline:3px solid #1476b2}
+.book-art:hover .net-art{opacity:.91}
+.book-art>div:first-child,.book-caption{padding:12px 14px}
+.book-art b,.book-caption b{font-size:17px;overflow-wrap:anywhere}
+.book-art small,.book-caption small{font-size:12px;color:#506877;white-space:nowrap}
+.book-card svg.net-art{display:block;width:100%;height:auto;background:#f5f9f8}
+.book-counts{font-size:12px;color:#405f72;padding:10px 14px 0}
+.book-stats{padding:7px 14px 11px;font-weight:650}
+.book-stats b{font-size:14px}
+.book-stats .benefit{color:#007363}
+.book-stats .loss{color:#b3482b}
+.book-card .pin-choice{border:none;border-top:1px solid #e1e8ea;background:#f7fafa;display:block;padding:8px;font-size:13px;color:#235065;font-weight:650;width:100%}
+.pin-choice[aria-pressed=true]{color:#036755;background:#e2f6ee}
+.book-meta{padding:0 14px 13px}
+.book-meta .line{font-size:13px;gap:6px}
+.book-meta>.btn{margin-top:8px}
+#bookPins{display:flex;gap:5px;align-items:center;min-width:0;flex-wrap:wrap}
+#bookPins button{color:#006e5f;background:#e4f7f1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.citybook .risk-hero{margin:13px 0}
+.citybook .risk-hero figure{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.citybook .risk-hero .net-art{max-height:330px}
+.citybook details.book-route{margin:7px 0;padding:0;border:1px solid #dbe6e9}
+.citybook .book-route summary{display:grid;grid-template-columns:15px minmax(0,1fr) auto;gap:6px;padding:11px 13px;font-size:14px;align-items:center;overflow-wrap:anywhere}
+.citybook .book-route summary:after{display:none}
+.book-route summary>span:last-child{text-align:right}
+.book-route small{display:block;margin-top:3px;color:#4e6877}
+.citybook .book-route p{padding:0 14px}
+.book-diff{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));border-bottom:1px solid #dce6e9;text-align:right;gap:6px;padding:12px 0;font-size:14px}
+.book-diff>:first-child{text-align:left}
+@media(max-width:885px){
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .book-filters{grid-template-columns:1fr 1fr;gap:8px}
+ .book-filters label:first-child{grid-column:1/-1}
+ .book-filters .book-profit{grid-column:1/-1;height:auto;justify-content:start;padding:6px 2px;border:none}
+ .citybook .book-bottom{flex-wrap:wrap}
+ #bookPins{flex-basis:100%}
+}
+@media(max-width:575px){
+ .book-grid,.book-grid.comparison{grid-template-columns:1fr;gap:11px}
+ .book-card svg.net-art{max-height:203px}
+ .book-mast{padding:12px 13px;align-items:start}
+ .book-mast b{font-size:15px}
+ .book-mast p{font-size:12px}
+ .book-switch button,.book-pager button,#bookPins button{padding:7px 8px;font-size:12px}
+ .book-switch{padding:3px;gap:0}
+ .citybook .book-route summary,.book-diff,.citybook .book-route summary small,.citybook .stickybar .btn{font-size:12px}
+ .citybook .stickybar .btn{padding:9px 7px}
+ .citybook .stickybar{gap:5px}
+ .citybook .risk-hero .net-art{max-height:230px}
+ .citybook .book-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #bookPins{grid-column:1/-1;gap:3px}
+ #bookPins button{max-width:32%;padding:6px 5px}
+}
+
+.island-banner{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#103d42;color:white;padding:12px;border-radius:14px;margin:8px 0 12px}
+.island-banner div button{font:700 15px system-ui;background:none;color:white;padding:0;border:none;min-height:0}
+.island-banner span,.island-list strong{color:#efb233;letter-spacing:1px}
+.island-banner small,.island-list small{display:block;font-size:12px;margin-top:5px;color:#c4e8e0;line-height:1.5}
+.island-banner>button{white-space:nowrap;flex-shrink:0;padding:9px}
+.island-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin-top:10px}
+.island-list button{display:block;text-align:left;background:#f1f6f5;padding:14px;border:1px solid #d9e7e4;border-radius:12px;color:#103d42}
+.island-list button:hover{background:#e0eeeb}
+.island-list small{color:#4c6569}
+.island-list strong{float:right}
+.island-banner>.btn.light{color:#103d42}
+.island-banner>.btn.gold{color:#142832}
+.island-banner div button:focus-visible{outline:2px solid #ffd050}

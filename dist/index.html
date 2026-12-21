@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="icon" href="data:,"><title>经纬地铁 · 群岛版</title><link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="ops.css?v=10"><link rel="stylesheet" href="atlas.css?v=10"><link rel="stylesheet" href="handbook.css?v=10"></head><body>
+<div id="loading" role="status" aria-live="polite"><section><span>经纬地铁</span><b>群岛版 1.1 RC1</b><p id="loadStatus">正在加载城市和线网，首次进入需稍候。</p><div></div></section></div>
+<script>
+window.addEventListener('error',function(e){
+ const t=document.getElementById('loadStatus')
+ if(t && (e.message||e.target?.tagName==='SCRIPT'))t.textContent='线网加载中断，请完整解压离线包，或直接打开单文件版。'
+},true)
+</script>
+<noscript>请启用 JavaScript 以运行本地经营模拟。</noscript>
+<header>
+<div class="brand"><svg width="33" height="35" viewBox="0 0 36 38" fill="none"><path d="M5 21V11Q5 3 18 3T31 11V21Q31 28 24 28H12Q5 28 5 21Z" fill="#ffcf42"/><path d="M9 11Q9 9 12 9H24Q27 9 27 11V16H9Z" fill="#15232f"/><path d="M11 27L5 35M25 27L31 35M9 32H27" stroke="#ffcf42" stroke-width="3"/><g fill="#15232f"><circle cx="11" cy="22" r="2"/><circle cx="25" cy="22" r="2"/></g></svg><div>经纬地铁<small>METRO ISLANDS</small></div></div>
+<button id="city" onclick="picker()">云港</button>
+<div id="metrics"></div>
+<button id="trust" onclick="delegationPanel()"></button><div class="time"><span id="date"></span><button id="pause" onclick="play()" aria-label="播放或暂停"></button><button id="speed" onclick="changeSpeed()">1×</button><button class="step" onclick="tick()">下月</button></div>
+<button id="menu" onclick="systemPanel()" aria-label="菜单"></button>
+</header>
+<main id="map"><canvas id="canvas"></canvas><canvas id="anim"></canvas>
+<div class="top"><div id="views" class="box"></div><button class="box icon" id="search" onclick="picker('station')" aria-label="搜索"></button></div>
+<div id="hint"></div>
+<div id="widgets"><button class="box icon" id="layers" onclick="layer()" title="地图图层" aria-label="地图图层"></button><div class="box"><button onclick="zoom(1.55)">+</button><button onclick="zoom(1/1.55)">−</button><button onclick="focusMap()" id="loc" aria-label="居中"></button></div></div>
+<div id="legend"></div><span class="credit">群岛世界 · 虚构地图</span><div id="scale"></div>
+<div id="actions"></div>
+</main>
+<aside id="panel"><button id="grip" onclick="expand()" aria-label="展开或收起面板"></button><div id="head"></div><div id="scroll"></div><div id="foot"></div></aside>
+<div id="toast"></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<input id="upload" type="file" accept=".json" hidden>
+<script src="D.js?v=10"></script>
+
+
+<script src="sim.js?v=10"></script>
+<script src="opencc-mini.js?v=10"></script>
+<script src="names.js?v=10"></script>
+<script src="stations.js?v=10"></script>
+<script src="rail.js?v=10"></script>
+<script src="finance.js?v=10"></script>
+<script src="ventures.js?v=10"></script>
+<script src="settlement.js?v=10"></script>
+<script src="planning.js?v=10"></script>
+<script src="mesh.js?v=10"></script>
+<script src="planner.js?v=10"></script>
+<script src="management.js?v=10"></script>
+<script src="regions.js?v=10"></script>
+<script src="storage.js?v=10"></script>
+<script src="map.js?v=10"></script>
+<script src="ui.js?v=10"></script>
+<script src="layers.js?v=10"></script>
+<script src="views.js?v=10"></script>
+<script src="dispatch.js?v=10"></script>
+<script src="capital-ui.js?v=10"></script>
+<script src="atlas.js?v=10"></script>
+<script src="poster.js?v=10"></script>
+<script src="director.js?v=10"></script>
+<script src="compare.js?v=10"></script>
+<script src="treasury.js?v=10"></script>
+<script src="surplus.js?v=10"></script>
+<script src="platform.js?v=10"></script>
+<script src="notebook.js?v=10"></script>
+<script src="pipeline.js?v=10"></script>
+<script src="junctions.js?v=10"></script>
+<script src="phasing.js?v=10"></script>
+<script src="contribution.js?v=10"></script>
+<script src="resilience.js?v=10"></script>
+<script src="service-plan.js?v=10"></script>
+<script src="relay.js?v=10"></script>
+<script src="objectives.js?v=10"></script>
+<script src="handbook-data.js?v=10"></script>
+<script src="handbook.js?v=10"></script>
+<script src="islands.js?v=10"></script>
+<script src="boot.js?v=10"></script>
+</body></html>

@@ -1,0 +1,12 @@
+*.log
+*.json
+*.zip
+*.bak
+*.env*
+.vscode/
+.idea/
+__pycache__/
+metro-islands.html
+.DS_Store
+Thumbs.db
+release/
