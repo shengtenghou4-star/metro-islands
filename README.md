@@ -2,6 +2,8 @@
 
 在 16 座虚构岛城间规划地铁，管理车站、班次、工程预算与投资。游戏在浏览器本地运行，无需注册、后端或地图密钥。
 
+[在线试玩](https://shengtenghou4-star.github.io/metro-islands/) · [下载离线版](https://github.com/shengtenghou4-star/metro-islands/releases/tag/v1.1-rc1) · [反馈问题](https://github.com/shengtenghou4-star/metro-islands/issues)
+
 ![云港线网与经营面板](preview.png)
 
 ## 1.1 RC1 · 第一局
