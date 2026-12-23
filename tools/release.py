@@ -6,7 +6,7 @@ import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
-name = "Metro-Islands-1.1-rc1"
+name = "Metro-Islands-1.1-rc2"
 files = """
 README.md
 .gitignore
@@ -45,6 +45,7 @@ dist/planner.js
 dist/planning.js
 dist/platform.js
 dist/poster.js
+dist/pulse.js
 dist/rail.js
 dist/regions.js
 dist/relay.js
@@ -61,6 +62,7 @@ dist/ui.js
 dist/ventures.js
 dist/views.js
 tests/browser.py
+tests/pulse.py
 tests/community.cjs
 tests/engine.cjs
 tests/smoke.cjs

@@ -41,7 +41,9 @@ async function tick(n=1,report=false){
     if(!modal.open||stopAdvance)break
    }
    const finale=!!g.mission
-   arrived.push(...settle())
+   const opened=settle()
+   arrived.push(...opened)
+   if(opened.length&&!relayMode&&g.built.length===opened.length)window.dispatchEvent(new Event('metro-opening'))
    if(finale&&!g.mission)break
    if(n>1&&j%6===5)save()
   }

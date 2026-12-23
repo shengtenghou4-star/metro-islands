@@ -54,7 +54,7 @@ function renderHome(keep=false){
  if(!tab){
   body=stat([['关联线路',list.length+'<em> 条</em>'],['本地车站',cnt+'<em> 座</em>'],['日乘次',num(daily)]],'three')
   if(tripFrom!=null)body+=btn('取消行程查询','tripFrom=null;home(0)','light wide')
-  body=mergeBanner(k)+Islands.banner(k)+body+cityWatch(k,list)+jointWarning(k)+missionTile(true); if(!list.length)body+=projectNotice(k)
+  body=mergeBanner(k)+Islands.banner(k)+body+Pulse.invite()+cityWatch(k,list)+jointWarning(k)+missionTile(true); if(!list.length)body+=projectNotice(k)
   if(list.length){
    if(sort)list.sort((a,b)=>sort==1?b.p.pax-a.p.pax:sort==2?a.p.net-b.p.net:b.p.load-a.p.load)
    body+=`<div class="flex sub"><span>${['全部运营线路','按客流降序','按盈亏升序','按拥挤度降序'][sort]}</span><button onclick="sort=(sort+1)%4;renderHome()">${['日乘次','日乘次','月净额','拥挤度'][sort]} ⇅</button></div>`+list.map(lineRow).join('')+'<p>按支线与交路分别管理。跨城线路在相关城市可见，全域只结算一次。</p>'
@@ -238,9 +238,9 @@ function corridor(){
 }
 function systemPanel(){
  play(false)
- dlg('经纬地铁 · 群岛版 1.1 RC1',`<p>经营模拟 · ${dateOf(g.month)} · ${saved?'本机自动存档':'本机存储不可用，请导出存档'}</p>
+ dlg('经纬地铁 · 群岛版 1.1 RC2',`<p>经营模拟 · ${dateOf(g.month)} · ${saved?'本机自动存档':'本机存储不可用，请导出存档'}</p>
  <div class="flex">${btn('导出存档','downloadSave()')}${btn('导入存档',`$('upload').click()`)}${btn('重新开局','resetAsk()')}</div>
- ${backupButton()}${mergeBanner(null)}${relayMode?'':btn('群岛进度与图纸','Islands.open()','ink wide')}${relayButton()}<h3>局长办公室</h3>${btn('经营目标','missionDesk()','ink wide')}<div class="flex">${btn('托管授权','delegationPanel()')}${btn('批量建设','planDesk()')}${btn('模型说明','modelGuide()')}</div><div class="chips">${chip('推进 1 年','modal.close();tick(12)')}${chip('推进 5 年','modal.close();tick(60)')}${chip('澜桥推荐','modal.close();jining()')}${chip(showLabels?'隐藏站名':'显示站名','showLabels=!showLabels;invalidate();modal.close()')}</div>
+ ${Pulse.menu()}${backupButton()}${mergeBanner(null)}${relayMode?'':btn('群岛进度与图纸','Islands.open()','ink wide')}${relayButton()}<h3>局长办公室</h3>${btn('经营目标','missionDesk()','ink wide')}<div class="flex">${btn('托管授权','delegationPanel()')}${btn('批量建设','planDesk()')}${btn('模型说明','modelGuide()')}</div><div class="chips">${chip('推进 1 年','modal.close();tick(12)')}${chip('推进 5 年','modal.close();tick(60)')}${chip('澜桥推荐','modal.close();jining()')}${chip(showLabels?'隐藏站名':'显示站名','showLabels=!showLabels;invalidate();modal.close()')}</div>
  <h3>怎么玩</h3><p>先在「智能规划」中比较四种线网。整网联审支持挑选首期线路，余下方案自动暂存。已有线路太集中时，在「线路图」中选「中断推演」，可绕开关键站规划联络线。</p><p>拖动、双指缩放地图，点车站查行程或开发站区，点线路改班次、票价和编组。播放后列车标记示意运行，按月推进。手机可点击面板顶部横条收起或展开。</p><p>规划线路时点地图逐站选址，点已有车站自动换乘。城市互联先连两端，在站点清单中用 ↑ 调整中间站。开通后切换地理图查看。</p>
  <h3>群岛世界</h3><p>所有城市、站名、边界、线路和行情均为虚构。搜索使用 <a href="OpenCC-LICENSE.txt" target="_blank">OpenCC 字表 · Apache 2.0</a> 的单字子集。存档只保存在本浏览器，导出的进度仅供本人保管。</p>
  <p>客流、资金和工程均为模拟值。站点需求受中心距离、枢纽、换乘、开发、季节和新线爬坡影响，乘次受运力限制。每次出行统一计票，再按所乘区间在各线分账。采用自然月天数，包含模拟公共服务补偿和新增投资折旧。</p>`)
