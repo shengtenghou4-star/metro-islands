@@ -728,7 +728,7 @@ dialog.desk:has(.citybook){width:min(1120px,calc(100% - 28px))}
 .island-banner>.btn.gold{color:#142832}
 .island-banner div button:focus-visible{outline:2px solid #ffd050}
 </style></head><body>
-<div id="loading" role="status" aria-live="polite"><section><span>经纬地铁</span><b>群岛版 1.1 RC1</b><p id="loadStatus">正在加载城市和线网，首次进入需稍候。</p><div></div></section></div>
+<div id="loading" role="status" aria-live="polite"><section><span>经纬地铁</span><b>群岛版 1.1 RC2</b><p id="loadStatus">正在加载城市和线网，首次进入需稍候。</p><div></div></section></div>
 <script>
 window.addEventListener('error',function(e){
  const t=document.getElementById('loadStatus')
@@ -4767,7 +4767,7 @@ function renderHome(keep=false){
  if(!tab){
   body=stat([['关联线路',list.length+'<em> 条</em>'],['本地车站',cnt+'<em> 座</em>'],['日乘次',num(daily)]],'three')
   if(tripFrom!=null)body+=btn('取消行程查询','tripFrom=null;home(0)','light wide')
-  body=mergeBanner(k)+Islands.banner(k)+body+cityWatch(k,list)+jointWarning(k)+missionTile(true); if(!list.length)body+=projectNotice(k)
+  body=mergeBanner(k)+Islands.banner(k)+body+Pulse.invite()+cityWatch(k,list)+jointWarning(k)+missionTile(true); if(!list.length)body+=projectNotice(k)
   if(list.length){
    if(sort)list.sort((a,b)=>sort==1?b.p.pax-a.p.pax:sort==2?a.p.net-b.p.net:b.p.load-a.p.load)
    body+=`<div class="flex sub"><span>${['全部运营线路','按客流降序','按盈亏升序','按拥挤度降序'][sort]}</span><button onclick="sort=(sort+1)%4;renderHome()">${['日乘次','日乘次','月净额','拥挤度'][sort]} ⇅</button></div>`+list.map(lineRow).join('')+'<p>按支线与交路分别管理。跨城线路在相关城市可见，全域只结算一次。</p>'
@@ -4951,9 +4951,9 @@ function corridor(){
 }
 function systemPanel(){
  play(false)
- dlg('经纬地铁 · 群岛版 1.1 RC1',`<p>经营模拟 · ${dateOf(g.month)} · ${saved?'本机自动存档':'本机存储不可用，请导出存档'}</p>
+ dlg('经纬地铁 · 群岛版 1.1 RC2',`<p>经营模拟 · ${dateOf(g.month)} · ${saved?'本机自动存档':'本机存储不可用，请导出存档'}</p>
  <div class="flex">${btn('导出存档','downloadSave()')}${btn('导入存档',`$('upload').click()`)}${btn('重新开局','resetAsk()')}</div>
- ${backupButton()}${mergeBanner(null)}${relayMode?'':btn('群岛进度与图纸','Islands.open()','ink wide')}${relayButton()}<h3>局长办公室</h3>${btn('经营目标','missionDesk()','ink wide')}<div class="flex">${btn('托管授权','delegationPanel()')}${btn('批量建设','planDesk()')}${btn('模型说明','modelGuide()')}</div><div class="chips">${chip('推进 1 年','modal.close();tick(12)')}${chip('推进 5 年','modal.close();tick(60)')}${chip('澜桥推荐','modal.close();jining()')}${chip(showLabels?'隐藏站名':'显示站名','showLabels=!showLabels;invalidate();modal.close()')}</div>
+ ${Pulse.menu()}${backupButton()}${mergeBanner(null)}${relayMode?'':btn('群岛进度与图纸','Islands.open()','ink wide')}${relayButton()}<h3>局长办公室</h3>${btn('经营目标','missionDesk()','ink wide')}<div class="flex">${btn('托管授权','delegationPanel()')}${btn('批量建设','planDesk()')}${btn('模型说明','modelGuide()')}</div><div class="chips">${chip('推进 1 年','modal.close();tick(12)')}${chip('推进 5 年','modal.close();tick(60)')}${chip('澜桥推荐','modal.close();jining()')}${chip(showLabels?'隐藏站名':'显示站名','showLabels=!showLabels;invalidate();modal.close()')}</div>
  <h3>怎么玩</h3><p>先在「智能规划」中比较四种线网。整网联审支持挑选首期线路，余下方案自动暂存。已有线路太集中时，在「线路图」中选「中断推演」，可绕开关键站规划联络线。</p><p>拖动、双指缩放地图，点车站查行程或开发站区，点线路改班次、票价和编组。播放后列车标记示意运行，按月推进。手机可点击面板顶部横条收起或展开。</p><p>规划线路时点地图逐站选址，点已有车站自动换乘。城市互联先连两端，在站点清单中用 ↑ 调整中间站。开通后切换地理图查看。</p>
  <h3>群岛世界</h3><p>所有城市、站名、边界、线路和行情均为虚构。搜索使用 <a href="#" onclick="document.getElementById(&quot;OpenCC-LICENSE.txt&quot;).showModal();return false">OpenCC 字表 · Apache 2.0</a> 的单字子集。存档只保存在本浏览器，导出的进度仅供本人保管。</p>
  <p>客流、资金和工程均为模拟值。站点需求受中心距离、枢纽、换乘、开发、季节和新线爬坡影响，乘次受运力限制。每次出行统一计票，再按所乘区间在各线分账。采用自然月天数，包含模拟公共服务补偿和新增投资折旧。</p>`)
@@ -5183,7 +5183,7 @@ function cashReport(idx){
  note('未结算的经营款、工程尾款和债息将在月底入账。','blue')))
 }
 function modelGuide(){
- dlg('模型说明 · 群岛版 1.1 RC1',`<h3>怎样形成换乘和回路</h3>
+ dlg('模型说明 · 群岛版 1.1 RC2',`<h3>怎样形成换乘和回路</h3>
  <p>只有共用站点才能换乘。环线的首尾区间会实际开行列车。独立回路按轨道区间数减车站数再加连通片区数计算，重合区间只计一次。中断推演只看本市，忽略停运站自身和对外绕行。</p>
  <p>整批预览会计入在建线。分期比选可在指定条数下比较不同组合，每组都重新估算共站造价、换乘和分流。月增益包含公共补偿和运营成本，未扣除工程款、折旧和利息。</p>
  <h3>一次出行，只付一张票</h3>
@@ -9912,6 +9912,79 @@ const Workshop=(()=>{
 </script>
 <script>
 'use strict'
+// No persistent cross-day ID. Only the official online build can send data.
+const Pulse=(()=>{
+ const live=location.origin==='https://shengtenghou4-star.github.io'&&location.pathname.startsWith('/metro-islands/')
+ if(!live)return {menu:()=>'',invite:()=>''}
+ const key='metro_islands_metrics_v1',url='https://metro-islands-pulse.shengteng-ho-3231.chatgpt.site/pulse'
+ const day=t=>new Date(t+28800000).toISOString().slice(0,10)
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key))}catch{return {off:true}}}
+ const write=s=>localStorage.setItem(key,JSON.stringify(s))
+ let status='等待上报'
+ let last=Date.now(),active=last,next=0,visible=!document.hidden&&document.hasFocus()
+ function record(force=false,opening=false){
+  const now=Date.now(),start=last
+  last=now
+  const elapsed=visible?Math.max(0,Math.min(now,active+60000)-Math.max(start,now-6000)):0
+  if(!read()?.first||(!visible&&!opening&&!elapsed))return
+  function update(){
+   const s=read()
+   if(!s?.first)return
+   const date=day(now)
+   if(date!==s.day){
+    if(!visible&&!opening)return
+    s.day=date;s.id=crypto.randomUUID().replaceAll('-','');s.ms=0;s.until=0;s.open=0
+    force=true
+   }
+   if(opening&&!s.built){s.open=1;s.built=true;force=true}
+   if(elapsed){
+    const end=Math.min(now,active+60000)
+    s.ms+=Math.max(0,end-Math.max(s.until,end-elapsed,Date.parse(date+'T00:00:00+08:00')))
+    s.until=Math.max(s.until,end)
+   }
+   write(s)
+   if(!force&&(!elapsed||now<next))return
+   next=now+60000
+   const visit=s.first===date?1:day(now-86400000)===s.first?2:0
+   const body=JSON.stringify([date,s.id,Math.floor(s.ms/1000),visit,s.open])
+   fetch(url,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body,keepalive:true}).then(r=>{
+    status=r.ok?'本页已送达':'暂时无法送达'
+   }).catch(()=>{status='暂时无法送达'})
+  }
+  if(navigator.locks)navigator.locks.request(key,update).catch(()=>{})
+  else try{update()}catch{}
+ }
+ function choose(on){
+  try{write(on?{first:day(Date.now()),built:!relayMode&&g.built.length>0}:{off:true})}
+  catch{return toast('浏览器无法保存偏好，统计未开启')}
+  status='等待上报'
+  active=last=Date.now()
+  if(on)record(true)
+  modal.close();if(scene==='home')renderHome(true)
+  toast(on?'已开启试玩统计，可在菜单关闭':'已关闭试玩统计')
+ }
+ function settings(){
+  play(false)
+  const enabled=!!read()?.first
+  dlg('试玩统计 · '+(enabled?'已开启':'未开启'),(enabled?note(status+' · 连接失败不影响游戏','blue'):'')+'<p>自愿参与，帮助改善开局体验。每分钟和离开时向项目的 Sites 服务发送北京时间日期、当日随机码、活跃秒数与新访、次日回访、首次通车标记。只计算前台操作，闲置超过一分钟暂停。</p><p>不发送存档、城市、输入内容或跨日编号。网络服务商处理连接 IP，游戏统计库不保存 IP。次日有新数据时清除旧去重记录。关闭会清除本机统计状态，已汇总数字保留。</p>'+
+   '<div class="flex">'+btn('关闭统计','Pulse.choose(false)','light grow')+(enabled?'':btn('自愿参与','Pulse.choose(true)','ink grow'))+'</div>')
+ }
+ function menu(){return btn('试玩统计 · '+(read()?.first?'已开启':'未开启'),'Pulse.settings()','light wide')}
+ function invite(){return read()?'':'<div class="flex"><small class="grow">愿意分享试玩统计吗？默认关闭</small>'+btn('了解','Pulse.settings()')+btn('不了','Pulse.choose(false)')+'</div>'}
+ for(const type of ['pointerdown','keydown','wheel','touchmove'])addEventListener(type,()=>{active=Date.now()},{passive:true})
+ function refresh(){record(visible);visible=!document.hidden&&document.hasFocus();active=last=Date.now();if(visible)record(true)}
+ document.addEventListener('visibilitychange',refresh)
+ addEventListener('focus',refresh);addEventListener('blur',refresh)
+ addEventListener('pagehide',()=>record(true))
+ addEventListener('metro-opening',()=>record(true,true))
+ setInterval(()=>record(),5000)
+ if(visible)record(true)
+ return {settings,choose,menu,invite}
+})()
+
+</script>
+<script>
+'use strict'
 let busy=false,stopAdvance=false
 function cleanDesk(){
  forgetDrawing();phaseStudy=layoutReview=null;pack=[];planOptions=null;viewingPackage=false;liquidityCase=stopTrial=comparison=null
@@ -9954,7 +10027,9 @@ async function tick(n=1,report=false){
     if(!modal.open||stopAdvance)break
    }
    const finale=!!g.mission
-   arrived.push(...settle())
+   const opened=settle()
+   arrived.push(...opened)
+   if(opened.length&&!relayMode&&g.built.length===opened.length)window.dispatchEvent(new Event('metro-opening'))
    if(finale&&!g.mission)break
    if(n>1&&j%6===5)save()
   }
