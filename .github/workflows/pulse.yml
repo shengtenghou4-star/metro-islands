@@ -1,0 +1,17 @@
+name: Metrics endpoint smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/pulse.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check public endpoint without recording a visit
+        run: |
+          curl -sS --max-time 20 -D headers -o /dev/null -H 'Origin: https://shengtenghou4-star.github.io' -H 'Content-Type: text/plain;charset=UTF-8' --data 'check' 'https://metro-islands-pulse.shengteng-ho-3231.chatgpt.site/pulse'
+          grep -Ei '^HTTP/|^access-control-allow-origin:|^content-type:' headers
+          grep -Eq '^HTTP/[0-9.]+ 204' headers
+          grep -Eiq '^access-control-allow-origin: https://shengtenghou4-star.github.io[[:space:]]*$' headers
